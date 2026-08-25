@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Cube</title>
+  <style>
+    /* CSS styles */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .cube {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 10%;
+      background-color: #fff;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+
+    .front {
+      background-color: #f00;
+    }
+
+    .back {
+      background-color: #0f0;
+    }
+
+    .left {
+      background-color: #00f;
+    }
+
+    .right {
+      background-color: #ff0;
+    }
+
+    .top {
+      background-color: #00f;
+    }
+
+    .bottom {
+      background-color: #ff0;
+    }
+  </style>
+</head>
+<body>
+  <div class="cube">
+    <div class="front"></div>
+    <div class="back"></div>
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="top"></div>
+    <div class="bottom"></div>
+  </div>
+
+  <script>
+    // JavaScript code
+    const cube = document.querySelector('.cube');
+
+    function rotateCube() {
+      cube.style.transform = `rotateY(1deg)`;
+      requestAnimationFrame(rotateCube);
+    }
+
+    rotateCube();
+  </script>
+</body>
+</html>
